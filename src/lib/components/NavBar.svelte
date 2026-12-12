@@ -36,6 +36,9 @@
       <a
         class="lang-button"
         data-lang={code}
+        lang={code}
+        hreflang={code}
+        aria-label={code === "ko" ? "한국어" : "English"}
         href={hrefForLang(code, path)}
         aria-current={code === lang ? "page" : undefined}
         class:active={code === lang}

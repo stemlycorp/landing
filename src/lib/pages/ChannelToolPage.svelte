@@ -24,7 +24,7 @@
     <a class="logo" href={`/${lang}`}>Stemly</a>
     {#key lang}<NavBar {lang} path={relativePath} />{/key}
   </header>
-  <div class="tool-content" id="tool-content" tabindex="-1">
+  <main class="tool-content" id="tool-content" tabindex="-1">
     <p class="eyebrow">STEMLY / CHANNEL TOOLS</p>
     <p class="app-name">{app.name}</p>
     <nav class="document-nav" aria-label={lang === 'ko' ? '도구 정보와 정책' : 'Product information and policies'}>
@@ -53,7 +53,7 @@
       <p>{copy.other}</p>
       {#each appIds.filter(id => id !== appId) as id}<a href={pathFor(lang, id)}>{apps[id].name}</a>{/each}
     </aside>
-  </div>
+  </main>
 </div>
 
 <style>

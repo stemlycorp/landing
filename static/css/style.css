@@ -36,7 +36,7 @@ body{
   flex-direction: column;
 }
 
-.app-root > main{
+.site-body{
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
@@ -606,7 +606,7 @@ body{
     --detail-title-size: clamp(16px, 4vw, 22px);
     --detail-body-size: clamp(12px, 2.6vw, 14px);
   }
-  .app-root > main{
+  .site-body{
     min-height: calc(100vh - var(--header-height));
   }
   .site-header{

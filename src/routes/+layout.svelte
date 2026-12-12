@@ -1,8 +1,15 @@
 <!-- src/routes/+layout.svelte -->
 <script>
+  import { page } from "$app/state";
+  import { localeForPath } from "$lib/i18n/locale";
   import favicon from "$lib/assets/favicon.svg";
 
   let { children } = $props();
+  const lang = $derived(localeForPath(page.url.pathname));
+
+  $effect(() => {
+    document.documentElement.lang = lang;
+  });
 </script>
 
 <svelte:head>
@@ -23,12 +30,12 @@
 </svelte:head>
 
 <div class="app-root">
-  <main>
+  <div class="site-body">
     {@render children()}
-  </main>
+  </div>
   <footer class="site-footer">
     <p>© 2025 Stemly Corp. All rights reserved.</p>
-    <p>Unit 7421, 9-1 Gugal-ro 60beon-gil, Giheung-gu, Yongin-si, Gyeonggi-do</p>
+    <p lang="en">Unit 7421, 9-1 Gugal-ro 60beon-gil, Giheung-gu, Yongin-si, Gyeonggi-do</p>
     <p>contact@stemly.me</p>
   </footer>
 </div>
