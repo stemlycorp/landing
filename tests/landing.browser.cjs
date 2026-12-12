@@ -24,7 +24,8 @@ const failures = [];
       const check = (ok, message) => { if (!ok) failures.push(lang + ': ' + message); };
       for (const path of ['', '/projects', '/about']) {
         const response = await page.goto(origin + '/' + lang + path);
-        check(response.ok() && (await response.text()).includes('<html lang="' + lang + '"'), path + ' prerendered language');
+        if (!response.ok()) throw Error(`${response.url()}: HTTP ${response.status()}`);
+        check((await response.text()).includes('<html lang="' + lang + '"'), path + ' prerendered language');
         check(await page.locator('.logo').getAttribute('href') === '/' + lang, path + ' logo link');
         if (!path) {
           check(await page.locator('.hero-headlines h1').innerText() === 'Engineering\nMeets\nIntelligence.', 'original headline');
@@ -57,7 +58,13 @@ const failures = [];
           if (issues.length) failures.push(`${lang}${path} ${width}×${height}: ${issues.join(', ')}`);
         }
         if (!path) {
-          await page.waitForTimeout(450); // Original canvas resize debounce is 180ms.
+          // Hydration may finish after load on a cold Worker. Wait for the final
+          // viewport's backing store and a fully drawn tree, not a network delay.
+          await page.waitForFunction(() => {
+            const canvas = document.querySelector('canvas');
+            return window.strokes >= 128 && canvas.width === innerWidth * devicePixelRatio;
+          });
+          await page.waitForTimeout(250); // Let the 180ms resize debounce settle.
           const strokes = () => page.evaluate(() => window.strokes);
           const before = await strokes();
           await page.locator('canvas').click();
