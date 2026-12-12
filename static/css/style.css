@@ -51,7 +51,7 @@ body{
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 18px clamp(16px, 5vw, 64px);
+  padding: 16px clamp(16px, 5vw, 64px);
   background: rgba(6,9,15,0.8);
   backdrop-filter: blur(22px);
   border-bottom: 1px solid rgba(255,255,255,0.05);
@@ -117,7 +117,12 @@ body{
 }
 .lang-button{
   text-decoration: none;
-  font-size: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  font-size: 12px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: rgba(255,255,255,0.6);
@@ -604,6 +609,13 @@ body{
   #treeCanvas{ transition: none; }
 }
 
+@media (max-width: 800px){
+  .primary-nav{
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+}
+
 @media (max-width: 640px){
   :root{
     --header-height: 112px;
@@ -612,7 +624,7 @@ body{
     --lede-padding-bottom: 12px;
     --lede-padding-left: clamp(14px, 6vw, 22px);
     --lede-title-size: clamp(22px, 6vw, 28px);
-    --lede-subtitle-size: clamp(12px, 3vw, 16px);
+    --lede-subtitle-size: clamp(14px, 3vw, 16px);
     --list-title-size: clamp(13px, 3vw, 15px);
     --list-body-size: clamp(12px, 2.8vw, 13px);
     --detail-title-size: clamp(16px, 4vw, 22px);
@@ -625,9 +637,13 @@ body{
     flex-direction: column;
     align-items: flex-start;
   }
+  .primary-nav > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+  }
   .primary-nav{
-    flex-wrap: wrap;
-    gap: 12px 18px;
+    gap: 6px 14px;
     font-size: 12px;
     letter-spacing: 0.5px;
     width: 100%;
@@ -688,11 +704,21 @@ body{
   }
 }
 
+/* Keep the larger switch off the link row when the English labels need its space. */
+@media (max-width: 500px) {
+  html:lang(en) .lang-switch,
+  .tool-shell .lang-switch {
+    position: absolute;
+    top: 6px;
+    right: 4vw;
+  }
+  .primary-nav > .spacer { display: none }
+}
+
 @media (max-width: 430px){
   :root{
     --header-height: 88px;
     --lede-title-size: clamp(20px, 6vw, 26px);
-    --lede-subtitle-size: clamp(11px, 3vw, 14px);
   }
   .company-info .detail-card{
     padding: clamp(16px, 4vw, 22px);
@@ -705,15 +731,14 @@ body{
     gap: 14px;
   }
   .primary-nav{
-    gap: 12px;
-    font-size: 12px;
+    gap: 4px clamp(5px, 2vw, 10px);
+    letter-spacing: normal;
   }
   .lang-switch{
     padding: 2px;
   }
   .lang-button{
     padding: 3px 7px;
-    font-size: 8px;
   }
   .site-footer{
     padding: 6px 12px;
