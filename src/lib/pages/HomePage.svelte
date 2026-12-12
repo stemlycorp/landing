@@ -231,7 +231,8 @@
       if (rect.width < 768) {
         responsiveScale *= 0.9;
       }
-      const maxLen = rect.height * 0.65;
+      // The crown reaches about three trunk lengths above the ground.
+      const maxLen = (groundY - 12) / 3.2;
       const minLen = 110;
       const len = Math.min(maxLen, Math.max(minLen, baseLen * responsiveScale));
 
