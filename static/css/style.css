@@ -245,6 +245,7 @@ body{
 }
 
 .project-gallery {
+  container-type: inline-size;
   padding-bottom: clamp(48px, 8vh, 112px);
 }
 
@@ -262,6 +263,11 @@ body{
     linear-gradient(145deg, rgba(8,14,24,0.92), rgba(5,9,16,0.76));
   box-shadow: 0 34px 90px rgba(0,0,0,0.36);
   overflow: hidden;
+}
+
+/* Two 280px columns plus a gap of up to 64px and the card border. */
+@container (max-width: 626px) {
+  .project-card { grid-template-columns: minmax(0, 1fr) }
 }
 
 .project-preview {
@@ -462,8 +468,8 @@ body{
 .hero{
   position: relative;
   width: 100%;
-  flex: 1;
-  min-height: 0;
+  /* Let the text and tile set the minimum height on short screens. */
+  flex: 1 0 auto;
   overflow: hidden;
 }
 
@@ -473,7 +479,7 @@ body{
   width: 100%;
   height: 100%;
   display: block;
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
   transition: opacity .25s ease;
 }
 #treeCanvas.tree-hidden{
@@ -482,8 +488,7 @@ body{
 }
 
 .overlay{
-  position: absolute;
-  inset: 0;
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -500,7 +505,7 @@ body{
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-width: min(540px, 60vw);
+  max-width: min(610px, 100%);
   padding-left: clamp(10px, 2vw, 36px);
 }
 .hero-headlines p{
@@ -587,6 +592,13 @@ body{
   }
 }
 
+@media (orientation: landscape) and (max-height: 480px) {
+  .overlay.minimalist { padding-block: 20px; gap: 16px }
+  .overlay.minimalist h1 { font-size: clamp(32px, 11svh, 52px) }
+  .overlay.minimalist p { font-size: 16px }
+  .brand-tile { margin-top: 0 }
+}
+
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce){
   #treeCanvas{ transition: none; }
@@ -620,9 +632,6 @@ body{
     letter-spacing: 0.5px;
     width: 100%;
     justify-content: flex-start;
-  }
-  .hero{
-    min-height: 0;
   }
   .overlay{
     padding: clamp(24px, 12vh, 110px) clamp(18px, 8vw, 52px);
@@ -662,7 +671,6 @@ body{
     font-size: clamp(14px, 4vw, 18px);
   }
   .project-card {
-    grid-template-columns: 1fr;
     border-radius: 22px;
   }
   .project-preview {
