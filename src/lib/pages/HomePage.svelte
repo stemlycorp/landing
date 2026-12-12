@@ -168,6 +168,7 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return () => {};
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let roots = [];
     let animationId = null;
     let treeHiddenForBreakpoint = false;
@@ -250,14 +251,23 @@
     };
 
     const drawFrame = () => {
-      clearWithTrail();
+      if (reducedMotion.matches) {
+        ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+      } else {
+        clearWithTrail();
+      }
       const rect = lastCanvasRect || canvas.getBoundingClientRect();
       const groundY = rect.height - Math.max(48, Math.min(96, rect.height * 0.12));
       drawGroundLine(groundY);
 
       let any = false;
       for (const r of roots) {
-        any = r.update() || any;
+        if (reducedMotion.matches) {
+          // Finish the finite growth sequence before drawing a single still frame.
+          while (r.update()) { /* no intermediate paints */ }
+        } else {
+          any = r.update() || any;
+        }
         r.draw(ctx);
       }
 
@@ -276,7 +286,8 @@
       if (enforceTreeVisibility()) return;
       applyResponsiveTuning();
       initTree(regenerateSeed);
-      animationId = requestAnimationFrame(drawFrame);
+      if (reducedMotion.matches) drawFrame();
+      else animationId = requestAnimationFrame(drawFrame);
     };
 
     const scheduleResizeRedraw = () => {
@@ -287,7 +298,18 @@
       }, 180);
     };
 
+    const handleMotionChange = () => {
+      if (!reducedMotion.matches) {
+        startTree(false);
+      } else if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        drawFrame();
+      }
+    };
+    reducedMotion.addEventListener("change", handleMotionChange);
+
     const handleRegrow = () => {
+      if (reducedMotion.matches) return;
       rootSeed = null;
       startTree(true);
     };
@@ -315,6 +337,7 @@
 
     return () => {
       if (animationId) cancelAnimationFrame(animationId);
+      reducedMotion.removeEventListener("change", handleMotionChange);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("load", handleLoad);
       canvas.removeEventListener(pointerEvent, handleRegrow);

@@ -589,7 +589,7 @@ body{
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce){
-  #treeCanvas{ animation: none !important; }
+  #treeCanvas{ transition: none; }
 }
 
 @media (max-width: 640px){
