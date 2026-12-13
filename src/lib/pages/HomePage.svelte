@@ -8,6 +8,7 @@
   export let lang;
   let canvasEl;
   let heroContainerEl;
+  let headlinesEl;
 
   const CONFIG = {
     maxDepth: 6,
@@ -219,8 +220,8 @@
 
     const initTree = (regenerateSeed = false) => {
       roots = [];
-      const rect = lastCanvasRect || canvas.getBoundingClientRect();
-      const cx = rect.width * 0.5;
+      const rect = canvas.getBoundingClientRect();
+      const copy = headlinesEl.getBoundingClientRect();
       const footerMargin = Math.max(48, Math.min(96, rect.height * 0.12));
       const groundY = rect.height - footerMargin;
 
@@ -231,10 +232,16 @@
       if (rect.width < 768) {
         responsiveScale *= 0.9;
       }
-      // The crown reaches about three trunk lengths above the ground.
-      const maxLen = (groundY - 12) / 3.2;
-      const minLen = 110;
-      const len = Math.min(maxLen, Math.max(minLen, baseLen * responsiveScale));
+      // Fit the crown (roughly 3 trunk lengths tall and 4 wide) either
+      // below the copy or beside it, whichever leaves more room.
+      const copyBottom = copy.bottom - rect.top;
+      const copyRight = copy.right - rect.left;
+      const below = Math.min((groundY - copyBottom - 20) / 3.2, (rect.width - 32) / 4);
+      const beside = Math.min((rect.width - copyRight - 32) / 4, (groundY - 12) / 3.2);
+      const len = Math.min(baseLen * responsiveScale, Math.max(0, below, beside));
+      const cx = len <= below
+        ? rect.width / 2
+        : Math.max(rect.width / 2, copyRight + 16 + 2 * len);
 
       if (regenerateSeed || rootSeed === null) {
         rootSeed = Math.random() * 10;
@@ -334,6 +341,7 @@
         scheduleResizeRedraw();
       });
       heroObserver.observe(heroContainer);
+      heroObserver.observe(headlinesEl);
     }
 
     return () => {
@@ -376,8 +384,8 @@
     bind:this={canvasEl}
   ></canvas>
   <div class="overlay minimalist">
-    <div class="hero-headlines">
-      <h1>Engineering<br />Meets<br />Intelligence.</h1>
+    <div class="hero-headlines" bind:this={headlinesEl}>
+      <h1>Engineering Meets<br />Intelligence.</h1>
       <p {lang}>
         {#if lang === "ko"}
           AI와 데이터 기술을 바탕으로 <span>자체 소프트웨어를 개발하고 운영합니다.</span>
