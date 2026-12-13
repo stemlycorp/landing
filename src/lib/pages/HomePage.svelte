@@ -378,7 +378,13 @@
   <div class="overlay minimalist">
     <div class="hero-headlines">
       <h1>Engineering<br />Meets<br />Intelligence.</h1>
-      <p>AI · Data · Software — built right.</p>
+      <p {lang}>
+        {#if lang === "ko"}
+          AI와 데이터 기술을 바탕으로 <span>자체 소프트웨어를 개발하고 운영합니다.</span>
+        {:else}
+          We build and run our own software products, <span>with a focus on AI and data.</span>
+        {/if}
+      </p>
     </div>
     <div class="brand-tile" aria-hidden="true">
       <span class="brand-letters">

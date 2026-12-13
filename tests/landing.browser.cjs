@@ -29,6 +29,11 @@ const failures = [];
         check(await page.locator('.logo').getAttribute('href') === '/' + lang, path + ' logo link');
         if (!path) {
           check(await page.locator('.hero-headlines h1').innerText() === 'Engineering\nMeets\nIntelligence.', 'original headline');
+          const subtitle = page.locator('.hero-headlines p');
+          check(await subtitle.getAttribute('lang') === lang, 'subtitle language');
+          check(await subtitle.innerText() === (lang === 'ko'
+            ? 'AI와 데이터 기술을 바탕으로 자체 소프트웨어를 개발하고 운영합니다.'
+            : 'We build and run our own software products, with a focus on AI and data.'), 'localized subtitle');
           check(await page.locator('.brand-caption').textContent() === 'Adaptive Intelligence Works', 'original tile');
         }
         for (const [width, height] of sizes) {

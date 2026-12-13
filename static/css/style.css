@@ -514,7 +514,17 @@ body{
   padding-left: clamp(10px, 2vw, 36px);
 }
 .hero-headlines p{
-  opacity: 0.8;
+  max-width: 24em;
+  text-wrap: balance;
+  word-break: keep-all;
+  line-height: 1.45;
+}
+
+.hero-headlines p:lang(ko){
+  max-width: 21em;
+}
+.hero-headlines p span{
+  display: inline-block;
 }
 
 .overlay.minimalist{
