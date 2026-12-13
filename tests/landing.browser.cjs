@@ -28,7 +28,7 @@ const failures = [];
         check((await response.text()).includes('<html lang="' + lang + '"'), path + ' prerendered language');
         check(await page.locator('.logo').getAttribute('href') === '/' + lang, path + ' logo link');
         if (!path) {
-          check(await page.locator('.hero-headlines h1').innerText() === 'Engineering\nMeets\nIntelligence.', 'original headline');
+          check(await page.locator('.hero-headlines h1').innerText() === 'Engineering Meets\nIntelligence.', 'headline break before Intelligence');
           const subtitle = page.locator('.hero-headlines p');
           check(await subtitle.getAttribute('lang') === lang, 'subtitle language');
           check(await subtitle.innerText() === (lang === 'ko'
@@ -51,6 +51,17 @@ const failures = [];
               if (!within(el, header)) issues.push('clipped nav');
               if (el.matches('.lang-button') && (parseFloat(getComputedStyle(el).fontSize) < 12 ||
                   rect(el).width < 32 || rect(el).height < 32)) issues.push('small language control');
+            }
+            const title = document.querySelector('.hero-headlines h1');
+            if (title) {
+              const style = getComputedStyle(title);
+              const lines = Math.round(rect(title).height / parseFloat(style.lineHeight));
+              if (parseFloat(style.fontSize) < 32) issues.push('undersized headline');
+              if ((innerWidth === 320 && lines !== 3) || (innerWidth >= 390 && lines !== 2))
+                issues.push('unexpected headline lines: ' + lines);
+              const subtitle = document.querySelector('.hero-headlines p');
+              if (rect(subtitle).bottom >= rect(document.querySelector('.brand-tile')).top)
+                issues.push('tile overlaps subtitle');
             }
             const lede = document.querySelector('.page-lede p');
             if (lede && parseFloat(getComputedStyle(lede).fontSize) < 14) issues.push('small lede');
